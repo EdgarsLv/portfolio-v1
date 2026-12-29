@@ -1,10 +1,11 @@
-import { AfterViewInit, Component, ElementRef, ViewChild } from '@angular/core';
+import { AfterViewInit, Component, ElementRef, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import gsap from 'gsap';
 
 @Component({
   selector: 'app-loader-screen',
   imports: [],
   templateUrl: './loader-screen.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './loader-screen.component.css',
 })
 export class LoaderScreenComponent implements AfterViewInit {

@@ -1,10 +1,11 @@
-import { Component, ElementRef, input, ViewChild } from '@angular/core';
+import { Component, ElementRef, input, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import gsap from 'gsap';
 
 @Component({
   selector: 'app-desktop-image',
   imports: [],
   templateUrl: './desktop-image.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './desktop-image.component.css',
 })
 export class DesktopImageComponent {

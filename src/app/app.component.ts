@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { NavigationEnd, Router, RouterOutlet } from '@angular/router';
 import { gsap } from 'gsap';
 import SplitText from 'gsap/SplitText';
@@ -11,6 +11,7 @@ gsap.registerPlugin(SplitText, ScrollTrigger, ScrambleTextPlugin);
   selector: 'app-root',
   imports: [RouterOutlet],
   templateUrl: './app.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './app.component.css',
 })
 export class AppComponent {

@@ -4,6 +4,7 @@ import {
   input,
   SimpleChanges,
   ViewChild,
+  ChangeDetectionStrategy
 } from '@angular/core';
 import gsap from 'gsap';
 
@@ -11,6 +12,7 @@ import gsap from 'gsap';
   selector: 'app-section-headings',
   imports: [],
   templateUrl: './section-headings.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './section-headings.component.css',
 })
 export class SectionHeadingsComponent {

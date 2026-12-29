@@ -1,4 +1,4 @@
-import { AfterViewInit, Component } from '@angular/core';
+import { AfterViewInit, Component, ChangeDetectionStrategy } from '@angular/core';
 import { gsap } from 'gsap';
 import SplitText from 'gsap/SplitText';
 import { LoaderService } from '../../services/loader.service';
@@ -21,6 +21,7 @@ type Icon = {
     SectionHeadingsComponent,
   ],
   templateUrl: './about.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './about.component.css',
 })
 export class AboutComponent implements AfterViewInit {

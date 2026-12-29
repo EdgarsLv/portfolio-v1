@@ -1,4 +1,4 @@
-import { Component, ElementRef, input, ViewChild } from '@angular/core';
+import { Component, ElementRef, input, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { gsap } from 'gsap';
 import SplitText from 'gsap/SplitText';
 
@@ -6,6 +6,7 @@ import SplitText from 'gsap/SplitText';
   selector: 'app-section-title',
   imports: [],
   templateUrl: './section-title.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './section-title.component.css',
 })
 export class SectionTitleComponent {

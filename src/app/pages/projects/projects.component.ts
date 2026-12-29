@@ -1,4 +1,4 @@
-import { Component, HostListener, signal } from '@angular/core';
+import { Component, HostListener, signal, ChangeDetectionStrategy } from '@angular/core';
 import { gsap } from 'gsap';
 import SplitText from 'gsap/SplitText';
 import { ScrollDownComponent } from '../../components/scroll-down/scroll-down.component';
@@ -15,6 +15,7 @@ import { SectionTitleComponent } from '../../components/section-title/section-ti
     SectionTitleComponent,
   ],
   templateUrl: './projects.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './projects.component.css',
 })
 export class ProjectsComponent {

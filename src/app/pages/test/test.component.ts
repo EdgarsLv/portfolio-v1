@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import gsap from 'gsap';
 import ScrollTrigger from 'gsap/src/ScrollTrigger';
 
@@ -6,6 +6,7 @@ import ScrollTrigger from 'gsap/src/ScrollTrigger';
   selector: 'app-test',
   imports: [],
   templateUrl: './test.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './test.component.css',
 })
 export class TestComponent {

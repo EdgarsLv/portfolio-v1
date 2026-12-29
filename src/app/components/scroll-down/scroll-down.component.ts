@@ -1,10 +1,11 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import gsap from 'gsap';
 
 @Component({
   selector: 'app-scroll-down',
   imports: [],
   templateUrl: './scroll-down.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './scroll-down.component.css',
 })
 export class ScrollDownComponent {
