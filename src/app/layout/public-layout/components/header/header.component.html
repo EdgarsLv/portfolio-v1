@@ -1,11 +1,9 @@
 <header>
   <app-brand-logo />
 
-  <nav class="menu">
-    <a class="home" routerLink="/">{{ "{ H }" }} </a>
-    <a routerLink="about">{{ "{ About }" }}</a>
-    <a routerLink="projects">{{ "{ Projects }" }}</a>
-    <!-- <a routerLink="test">Test</a> -->
+  <nav aria-label="Main">
+    <a routerLink="/about" routerLinkActive="active" ariaCurrentWhenActive="page">About</a>
+    <a routerLink="/projects" routerLinkActive="active" ariaCurrentWhenActive="page">Projects</a>
   </nav>
 
   <app-theme-switcher />

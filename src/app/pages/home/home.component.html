@@ -1,8 +1,32 @@
-<app-section-title
-  [title]="'EDGAR'"
-  [lastChar]="'S'"
-  [topText]="'PORTFOLIO BY'"
-  [bottomText]="'PUCENS'"
->
-  <app-scroll-down />
-</app-section-title>
+<app-shard-title word="EDGARS" before="Portfolio by" after="Pucens" label="Edgars Pucens">
+  <p class="statement">
+    I'm a software developer with a strong eye for detail and a passion for writing clean, precise
+    code.
+  </p>
+  <a class="action" routerLink="/about">About me</a>
+</app-shard-title>
+
+<section class="band work">
+  <h2 class="display" appReveal>Projects</h2>
+
+  <ul>
+    @for (project of projects(); track project.id) {
+      <li appReveal>
+        <a routerLink="/projects" [fragment]="project.id">
+          <span class="picture" appTilt>
+            <img
+              [src]="'/assets/images/' + project.file + '-800.webp'"
+              [width]="project.image.width"
+              [height]="project.image.height"
+              alt=""
+              loading="lazy"
+              decoding="async"
+            />
+          </span>
+          <h3>{{ project.name }}</h3>
+          <p>{{ project.role }}</p>
+        </a>
+      </li>
+    }
+  </ul>
+</section>

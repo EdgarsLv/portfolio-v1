@@ -1,0 +1,12 @@
+<div class="pin" #pin>
+  <div class="title" [class.live]="live()">
+    <p class="before">{{ before() }}</p>
+    <h1 [attr.aria-label]="label()">
+      <span #letters>{{ word() }}</span>
+    </h1>
+    <p class="after">{{ after() }}</p>
+  </div>
+  <div class="uncovered">
+    <ng-content />
+  </div>
+</div>

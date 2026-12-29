@@ -1,0 +1,17 @@
+:host {
+  position: relative;
+  display: block;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+  opacity: 0;
+  transition: opacity 0.6s;
+}
+
+:host(.live) {
+  opacity: 1;
+}
+
+:host(:active) {
+  cursor: grabbing;
+}

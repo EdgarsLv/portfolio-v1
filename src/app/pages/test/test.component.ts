@@ -1,6 +1,8 @@
 import { Component, ChangeDetectionStrategy } from '@angular/core';
 import gsap from 'gsap';
-import ScrollTrigger from 'gsap/src/ScrollTrigger';
+import ScrambleTextPlugin from 'gsap/ScrambleTextPlugin';
+
+gsap.registerPlugin(ScrambleTextPlugin);
 
 @Component({
   selector: 'app-test',

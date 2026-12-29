@@ -1,61 +1,42 @@
-<app-section-title
-  [title]="'INTR'"
-  [lastChar]="'O'"
-  [topText]="'WHO AM I'"
-  [bottomText]="'INSIGHT'"
->
-  <app-scroll-down />
-</app-section-title>
-
-<div class="about-container">
-  <div class="content">
-    <div class="about-me">
-      <app-section-headings headingText="About" />
-
-      <p class="first-message">
-        I'm a software developer with a strong eye for detail and a passion for
-        writing clean, precise code. I actively keep up with the latest
-        technologies and continuously push myself to learn and grow. While I
-        enjoy all things frontend, I also work on backend development when
-        needed.
-      </p>
-    </div>
-
-    <div class="container">
-      <div class="box-card">
-        <div class="face front">SOFTWARE</div>
-        <div class="face back">BACKEND</div>
-        <div class="face right">FRONTEND</div>
-        <div class="face left">PUCENS</div>
-        <div class="face top">EDGARS</div>
-        <div class="face bottom">DEVELOPER</div>
-      </div>
-    </div>
+<section class="intro">
+  <div class="text">
+    <h1 class="display">Who am I</h1>
+    <p class="lead">
+      I'm a software developer with a strong eye for detail and a passion for writing clean, precise
+      code.
+    </p>
+    <p>
+      I actively keep up with the latest technologies and continuously push myself to learn and
+      grow. While I enjoy all things frontend, I also work on backend development when needed.
+    </p>
+    <a class="action" routerLink="/projects">See my projects</a>
   </div>
+  <app-cube />
+</section>
 
-  <div>
-    <app-section-headings headingText="Technologies" />
+<section class="tech">
+  <h2 class="display" appReveal>Technologies</h2>
 
-    <div class="marquee-wrapper">
-      <div class="marquee-row">
-        <div class="marquee-track row1">
-          @for (icon of iconsRow1; track $index) {
-          <app-tech-icon [icon]="icon" [iconSize]="iconSize" />
-          } @for (icon of iconsRow1; track $index) {
-          <app-tech-icon [icon]="icon" [iconSize]="iconSize" />
+  @for (row of rows; track row.label; let odd = $odd) {
+    <h3>{{ row.label }}</h3>
+    <div class="marquee" [class.reverse]="odd">
+      <!-- The second copy only fills the loop, so screen readers skip it. -->
+      @for (copy of [0, 1]; track copy) {
+        <ul [attr.aria-hidden]="copy ? 'true' : null">
+          @for (tech of row.items; track tech.name) {
+            <li>
+              <img
+                [src]="'/assets/icons/' + tech.file"
+                width="48"
+                height="48"
+                alt=""
+                decoding="async"
+              />
+              {{ tech.name }}
+            </li>
           }
-        </div>
-      </div>
-
-      <div class="marquee-row">
-        <div class="marquee-track row2">
-          @for (icon of iconsRow2; track $index) {
-          <app-tech-icon [icon]="icon" [iconSize]="iconSize" />
-          } @for (icon of iconsRow2; track $index) {
-          <app-tech-icon [icon]="icon" [iconSize]="iconSize" />
-          }
-        </div>
-      </div>
+        </ul>
+      }
     </div>
-  </div>
-</div>
+  }
+</section>

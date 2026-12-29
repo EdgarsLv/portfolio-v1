@@ -4,6 +4,7 @@
     <meta charset="utf-8" />
     <title>Edgars Pucens | Software Developer</title>
     <base href="/" />
+    <link rel="preload" href="/assets/fonts/twilight.woff2" as="font" type="font/woff2" crossorigin />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" type="image/x-icon" href="assets/icons/favicon.ico" />
 
@@ -40,7 +41,13 @@
     />
     <meta name="twitter:card" content="summary" />
   </head>
-  <body>
+  <body class="dark-theme">
+    <script>
+      // Applies the saved theme before the first paint.
+      try {
+        if (localStorage.getItem('theme') === 'light-theme') document.body.className = 'light-theme';
+      } catch {}
+    </script>
     <app-root></app-root>
   </body>
 </html>

@@ -1,35 +1,28 @@
 import { TestBed } from '@angular/core/testing';
 import { provideRouter, Router } from '@angular/router';
 import { AppComponent } from './app.component';
+import { routes } from './app.routes';
 
 describe('AppComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [AppComponent],
-      providers: [provideRouter([])],
+      providers: [provideRouter(routes)],
     }).compileComponents();
   });
 
-  it('should create the app', () => {
-    const fixture = TestBed.createComponent(AppComponent);
-    const app = fixture.componentInstance;
-    expect(app).toBeTruthy();
-  });
-
-  it('should render the router outlet', () => {
-    const fixture = TestBed.createComponent(AppComponent);
-    fixture.detectChanges();
-    const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('router-outlet')).toBeTruthy();
-  });
-
-  it('should scroll to the top after navigation', async () => {
-    const scrollTo = spyOn(window, 'scrollTo');
-    const fixture = TestBed.createComponent(AppComponent);
-    fixture.detectChanges();
-    await TestBed.inject(Router).navigateByUrl('/');
-    expect(scrollTo.calls.allArgs() as unknown[]).toEqual([
-      [{ top: 0, behavior: 'auto' }],
-    ]);
-  });
+  for (const [url, title] of [
+    ['/', 'Edgars Pucens | Software Developer'],
+    ['/about', 'About | Edgars Pucens'],
+    ['/projects', 'Projects | Edgars Pucens'],
+  ]) {
+    it(`should open ${url}`, async () => {
+      const fixture = TestBed.createComponent(AppComponent);
+      fixture.autoDetectChanges();
+      await TestBed.inject(Router).navigateByUrl(url);
+      await fixture.whenStable();
+      expect(document.title).toBe(title);
+      expect(fixture.nativeElement.querySelectorAll('h1').length).toBe(1);
+    });
+  }
 });

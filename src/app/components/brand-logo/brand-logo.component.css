@@ -1,11 +1,21 @@
 a {
-    display: inline-block;
-    text-decoration: none;
-    color: var(--text-primary);
-    font-weight: 600;
-    font-size: 24px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 44px;
+  font: 400 1.75rem/1 var(--display);
+  text-decoration: none;
+}
 
-    :first-child, :last-child {
-        color: var(--text-accent);
-    }
+.brace {
+  color: var(--green);
+  transition: transform 0.35s var(--ease);
+}
+
+a:hover .brace:first-child {
+  transform: translateX(-4px) rotate(-10deg);
+}
+
+a:hover .brace:last-child {
+  transform: translateX(4px) rotate(10deg);
 }

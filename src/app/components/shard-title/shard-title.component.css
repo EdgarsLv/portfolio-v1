@@ -1,0 +1,77 @@
+:host {
+  display: block;
+  --progress: 0;
+}
+
+:host(.animated) {
+  height: 210svh;
+}
+
+.pin {
+  position: relative;
+  overflow: clip;
+}
+
+:host(.animated) .pin {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+}
+
+/* Text stays in front of the drifting shards. */
+.title,
+.uncovered {
+  z-index: 1;
+}
+
+.title {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+h1 {
+  font: 400 min(24vw, 58svh) / 1 var(--display);
+  font-kerning: none;
+  white-space: nowrap;
+  color: var(--face);
+}
+
+.live h1 {
+  color: transparent;
+}
+
+p {
+  width: min(87vw, 210svh);
+  font-size: clamp(1.125rem, 2.2vw, 2rem);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  opacity: calc(1 - var(--progress) * 5);
+}
+
+.after {
+  text-align: right;
+}
+
+.uncovered {
+  position: relative;
+  padding: 0 var(--gutter) 96px;
+}
+
+:host(.animated) .uncovered {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  padding: var(--header) var(--gutter) 0;
+  opacity: calc((var(--progress) - 0.4) * 3);
+  transform: scale(calc(0.86 + min(var(--progress), 0.8) * 0.175));
+  visibility: hidden;
+}
+
+:host(.animated.open) .uncovered {
+  visibility: visible;
+}

@@ -1,63 +1,55 @@
 header {
-    position: fixed;
-    top: 0;
-    width: 100%;
-    height: 60px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 0 16px;
-    color: var(--text-accent);
-    z-index: 10;
-     
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px); 
-    background-color: var(--backdrop-color);
-        
-    .menu {
-        margin-left: auto;
-        margin-right: 24px;
-        display: flex;
-        gap: 16px;
-        font-size: 13px;
-        font-weight: 600;
-        text-transform: uppercase;
-    }
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 20;
+  height: var(--header);
+  padding: 0 var(--gutter);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--bg);
 }
 
-a {
-    position: relative;
-    color: var(--text-primary);
-    text-decoration: none;
-    font-style: italic;
-    cursor: pointer;
-    transition: color 0.25s ease-in-out;
+nav {
+  margin-left: auto;
+  display: flex;
 }
 
-a::before {
-  position: absolute;
-  content: "";
-  width: 100%;
-  height: 1.5px;
-  left: 0;
-  bottom: -4px;
-  background-color: currentcolor;
-  transform-origin: bottom right;
-  transition: transform 0.25s ease-in-out;
-  transform: scaleX(0);
+nav a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 6px;
+  font-weight: 600;
+  text-decoration: none;
 }
 
-a:hover {
-    color: var(--text-accent);
+/* The logo's braces close around the current page. */
+nav a::before,
+nav a::after {
+  color: var(--link);
+  opacity: 0;
+  transition:
+    opacity 0.2s,
+    transform 0.35s var(--ease);
 }
 
-a:hover::before {
-  transform-origin: bottom left;
-  transform: scaleX(1);
+nav a::before {
+  content: '{';
+  margin-right: 5px;
+  transform: translateX(-8px);
 }
 
-@media (max-width: 900px) {
-  .home {
-    display: none;
-  }
+nav a::after {
+  content: '}';
+  margin-left: 5px;
+  transform: translateX(8px);
+}
+
+nav a:hover::before,
+nav a:hover::after,
+nav a.active::before,
+nav a.active::after {
+  opacity: 1;
+  transform: none;
 }

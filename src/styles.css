@@ -1,56 +1,168 @@
-/* You can add global styles to this file, and also import other style files */
-@import url('https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,200..900;1,200..900&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap');
+@import '@fontsource-variable/hanken-grotesk/wght.css';
 
+/* Twilight by Oliver Conte. Freeware that asks for a link to www.ocdesign.com (see the footer). */
 @font-face {
-  font-family: 'MyFont';
-  src: url('/assets/fonts/Twilight.ttf') format('truetype');
-  font-weight: normal;
-  font-style: normal;
-}
-
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-p, a, span {
-     font-family: "Crimson Pro", serif;
+  font-family: 'Twilight';
+  src: url('/assets/fonts/twilight.woff2') format('woff2');
+  font-display: swap;
 }
 
 :root {
-    color-scheme: light dark;
-}
-
-.light-theme {
-    color-scheme: light;
-
-    --background: #f5f7fa;
-    --foreground: #f5f7fa;
-
-    --text-accent: #02b945;
-    --text-primary: #1a1d23;
-    --text-low: #1a1d231c;
-
-    --shadow-color: #08080856;
-    --backdrop-color: #def5fd10;
+  --green: #02b945;
+  --on-green: #07120b;
+  --display: 'Twilight', Georgia, serif;
+  --body: 'Hanken Grotesk Variable', system-ui, sans-serif;
+  --gutter: max(5vw, 20px);
+  --header: 68px;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
 .dark-theme {
-    color-scheme: dark;
+  color-scheme: dark;
+  --bg: #0b1310;
+  --bg-raised: #13201a;
+  --ink: #e8efe9;
+  --ink-soft: #a3b3aa;
+  --face: #e8efe9;
+  --link: #2bd669;
+}
 
-    --background: #14161a;
-    --foreground: #1a1d23;
+.light-theme {
+  color-scheme: light;
+  --bg: #f4f7f4;
+  --bg-raised: #e3eae4;
+  --ink: #0b1310;
+  --ink-soft: #4c5b52;
+  --face: #17241d;
+  --link: #02742c;
+}
 
-    --text-accent: #02b945;
-    --text-primary: #dfdfdf;
-    --text-low: #f8f9f92a;
-    
-    --shadow-color: #00000095;
-    --backdrop-color: #14161a3a;
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+
+html {
+  scroll-padding-top: var(--header);
 }
 
 body {
-    background: var(--background);
-    color: var(--text-primary);
+  background: var(--bg);
+  color: var(--ink);
+  font: 400 1.0625rem/1.6 var(--body);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 3px solid var(--link);
+  outline-offset: 4px;
+}
+
+::selection {
+  background: var(--green);
+  color: var(--on-green);
+}
+
+.display {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: clamp(2.5rem, 7vw, 6rem);
+  line-height: 0.95;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+.band {
+  padding: clamp(72px, 11vw, 160px) var(--gutter);
+}
+
+.green {
+  background: var(--green);
+  color: var(--on-green);
+  --ink-soft: #07120b;
+  --link: #07120b;
+}
+
+.action {
+  display: inline-flex;
+  align-items: center;
+  min-height: 52px;
+  padding: 0 26px;
+  background: var(--ink);
+  color: var(--bg);
+  font-weight: 650;
+  text-decoration: none;
+  /* A chipped corner, like the shards. */
+  clip-path: polygon(0 0, 100% 0, 100% 62%, calc(100% - 16px) 100%, 0 100%);
+  transition: clip-path 0.35s var(--ease);
+}
+
+.action:hover {
+  clip-path: polygon(14px 0, 100% 0, 100% 100%, 100% 100%, 0 100%, 0 38%);
+}
+
+.action:focus-visible {
+  outline-offset: -5px;
+  outline-color: var(--bg);
+}
+
+.green .action {
+  background: var(--on-green);
+  color: #fff;
+}
+
+.stage-canvas {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(36px);
+  transition:
+    opacity 0.7s var(--ease),
+    transform 0.9s var(--ease);
+}
+
+.reveal.shown {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
 }
